@@ -17,21 +17,25 @@
   the iteration process.
 -->
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
-**Project Type**: [single/web/mobile - determines source structure]  
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+**Language/Version**: [e.g., React 18, TypeScript 5.x, Next.js 14 or NEEDS CLARIFICATION]  
+**Primary Dependencies**: [e.g., React Router, Material-UI, REST client libraries or NEEDS CLARIFICATION]  
+**Storage**: [static files, external APIs, localStorage, external services or N/A]  
+**Testing**: [Jest, React Testing Library, Cypress, browser testing or NEEDS CLARIFICATION]  
+**Target Platform**: [static hosting (Vercel, Netlify, Azure Static Web Apps) or NEEDS CLARIFICATION]
+**Project Type**: [React SPA/SSG - determines source structure]  
+**Performance Goals**: [Lighthouse score >85, <1MB initial load, <3s LCP or NEEDS CLARIFICATION]  
+**Constraints**: [external API dependencies, progressive enhancement, mobile-first or NEEDS CLARIFICATION]  
+**Scale/Scope**: [team size ≤3, component count, concurrent users or NEEDS CLARIFICATION]
 
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- [ ] **Modern Static Architecture**: Solution uses static generation or client-side rendering, deployable as static files
+- [ ] **Justified Dependencies**: Dependencies documented and justified, bundle size <1MB with code splitting
+- [ ] **Collaborative Development**: Modular structure supports 3-person team, clear file ownership
+- [ ] **Progressive Enhancement**: Core functionality has non-JavaScript fallbacks even with React
+- [ ] **Build Simplicity**: Standard React tooling (CRA, Next.js, Vite), minimal configuration
 
 ## Project Structure
 

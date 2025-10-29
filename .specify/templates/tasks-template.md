@@ -20,10 +20,11 @@ description: "Task list template for feature implementation"
 
 ## Path Conventions
 
-- **Single project**: `src/`, `tests/` at repository root
-- **Web app**: `backend/src/`, `frontend/src/`
+- **Static website**: `src/`, `assets/`, `_includes/` (for static site generators) at repository root
+- **Web app**: `backend/src/`, `frontend/src/` (if backend required)
 - **Mobile**: `api/src/`, `ios/src/` or `android/src/`
-- Paths shown below assume single project - adjust based on plan.md structure
+- **Static site structure**: `src/html/`, `src/css/`, `src/js/`, `assets/images/`
+- Paths shown below assume static website - adjust based on plan.md structure
 
 <!-- 
   ============================================================================

@@ -1,50 +1,99 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: 1.0.0 → 1.1.0 (minor version - new technology allowance)
+- Modified principles: I. Static-First Architecture → Modern Static Architecture, II. Minimal Dependencies → Justified Dependencies
+- Added sections: None
+- Templates: ✅ All templates reviewed for alignment
+- No follow-up TODOs
+-->
+
+# BedBathLimited E-Commerce Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Modern Static Architecture
+Website MUST be deployable as static files to CDN/static hosting services. React applications MUST use static site generation (SSG) or client-side rendering (CSR) approaches. Server-side rendering (SSR) is prohibited except for essential e-commerce functions handled by external services (payments, inventory APIs). Build output MUST be static files that work without a running server.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+**Rationale**: Ensures deployment flexibility, simple hosting, and fast global delivery while allowing modern development frameworks.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. Justified Dependencies
+Project MUST limit external dependencies to essential, well-maintained libraries with proven track records. All dependencies MUST be justified and documented. React and its ecosystem are permitted if they serve the collaborative development and user experience goals. Total bundle size SHOULD remain under 1MB for initial page load, with code splitting for larger applications.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+**Rationale**: Balances modern development productivity with performance and maintenance considerations.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### III. Collaborative Development (NON-NEGOTIABLE)
+All code changes MUST support concurrent development by up to 3 team members without conflicts. This requires:
+- Modular file structure with clear ownership boundaries
+- Feature branch workflow with pull request reviews
+- Shared coding standards and automated formatting
+- Clear documentation for setup and contribution
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+**Rationale**: Enables efficient team collaboration while maintaining code quality and preventing integration conflicts.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### IV. Progressive Enhancement
+Website core functionality (product browsing, information access) MUST work with basic HTML and CSS as a fallback. JavaScript enhancements (including React components) MUST gracefully degrade when JavaScript is disabled. Critical user journeys MUST have non-JavaScript fallbacks even when using modern frameworks.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+**Rationale**: Ensures accessibility, better SEO, faster initial load times, and resilience to JavaScript failures even with modern frameworks.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### V. Build Simplicity
+Build process MUST use well-established, standard tools in the chosen technology stack. For React projects, use Create React App, Next.js, or Vite with minimal configuration. Development setup MUST be achievable with standard commands (npm install, npm start). Local development MUST work without external service dependencies.
+
+**Rationale**: Reduces onboarding time, minimizes build failures, and ensures any team member can contribute quickly regardless of framework choice.
+
+## Technology Constraints
+
+**Allowed Technologies**:
+- HTML5, CSS3, JavaScript (ES2020+)
+- React with static generation (Next.js SSG, Gatsby) or client-side rendering
+- Modern CSS solutions: CSS Modules, Styled Components, Tailwind CSS
+- Static site generators: Next.js, Gatsby, or similar React-based tools
+- Package management: npm or yarn for dependency management
+- CSS preprocessors: Sass/SCSS (if build tooling supports it)
+
+**Prohibited Technologies**:
+- Server-side rendering frameworks requiring running servers
+- Database dependencies for core functionality (use external APIs)
+- Overly complex build configurations that require extensive maintenance
+- Frameworks requiring specialized deployment infrastructure
+
+**Hosting Requirements**:
+- Static hosting compatible (Vercel, Netlify, Azure Static Web Apps, AWS S3+CloudFront)
+- CDN support for global performance
+- HTTPS by default
+- Support for single-page application routing
+
+## Development Workflow
+
+**Branch Strategy**:
+- Main branch: production-ready code only
+- Feature branches: individual developer work using SpecKit naming (###-feature-name)
+- Pull requests required for all changes with one reviewer approval
+
+**Code Standards**:
+- Prettier for automatic formatting
+- ESLint for JavaScript/React quality
+- Semantic HTML with proper accessibility attributes
+- Mobile-first responsive design
+- React best practices: hooks, functional components, proper state management
+
+**Review Process**:
+- All pull requests MUST pass automated checks (linting, formatting)
+- Manual review MUST verify: accessibility compliance, mobile responsiveness, performance impact
+- Constitution compliance check required for all changes
+
+**Testing Requirements**:
+- Manual testing on multiple browsers (Chrome, Firefox, Safari)
+- Mobile device testing required
+- Lighthouse performance score MUST remain above 85 (adjusted for React applications)
+- Component testing for React components (Jest, React Testing Library)
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes all other development practices. Amendments require unanimous agreement from active contributors and MUST include:
+- Documentation of the change rationale
+- Impact assessment on existing code
+- Migration plan if breaking changes
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+All pull requests and code reviews MUST verify constitutional compliance. Any complexity beyond these principles MUST be explicitly justified and approved by the team.
+
+**Version**: 1.1.0 | **Ratified**: 2025-10-24 | **Last Amended**: 2025-10-24
